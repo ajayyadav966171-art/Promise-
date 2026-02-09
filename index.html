@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>mera baccha ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#1b0036,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* ⭐ Stars */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.8;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;}
+  to{opacity:1;}
+}
+
+/* ❤️ Hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+.card{
+  background:rgba(0,0,0,.65);
+  width:90%;
+  max-width:380px;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 35px rgba(255,0,120,.4);
+}
+h1{color:#ff5fa2;}
+
+#shayari{
+  min-height:90px;
+  font-size:15px;
+}
+
+img{
+  width:100%;
+  max-height:230px;
+  object-fit:cover;
+  border-radius:14px;
+  display:none;
+  margin:12px 0;
+  animation:zoom 3s ease-in-out infinite;
+}
+
+/* 📸 Slow zoom */
+@keyframes zoom{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+
+button{
+  margin-top:12px;
+  padding:10px 28px;
+  border:none;
+  border-radius:22px;
+  background:linear-gradient(135deg,#ff4d6d,#ff0080);
+  color:#fff;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music"loop >
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Some things,only for you ❤️</h1>
+  <div id="shayari"></div>
+  <img id="photo">
+  <button id="btn" onclick="next()">NEXT 💕</button>
+</div>
+
+<script>
+/* ⭐ Create stars */
+for(let s=0;s<120;s++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDuration=(1+Math.random()*3)+"s";
+  document.body.appendChild(star);
+}
+
+/* ❤️ Heart rain */
+const colors=["❤️","💖","💜","💙","💛","🧡","💚"];
+function heartRain(){
+  for(let i=0;i<4;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=colors[Math.floor(Math.random()*colors.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*14)+"px";
+    h.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+setInterval(heartRain,200);
+
+/* 💬 Content */
+const photos=["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"];
+const shayariList=[
+  "Aap saath hai to raat bhi pyaari lagti hai ❤️",
+  "Aaoki muskaan meri har thakan le jaati hai ✨",
+  "Mera pyara baccha💖",
+  "Meea baccha 🌙",
+  "Promise… tumhara saath kabhi nahi chhodunga 💌"
+];
+const finalMessage="I love you mera baccha 🥹❤️";
+
+let i=0, c=0, started=false;
+const img=document.getElementById("photo");
+const text=document.getElementById("shayari");
+const music=document.getElementById("music");
+const btn=document.getElementById("btn");
+
+function typeText(msg){
+  text.innerHTML="";
+  c=0;
+  function typing(){
+    if(c<msg.length){
+      text.innerHTML+=msg.charAt(c);
+      c++;
+      setTimeout(typing,35);
+    }
+  }
+  typing();
+}
+
+function next(){
+  if(!started){
+    music.play().catch(()=>{});
+    started=true;
+  }
+
+  if(i<photos.length){
+    img.src=photos[i];
+    img.style.display="block";
+    typeText(shayariList[i]);
+    i++;
+  }else{
+    img.style.display="none";
+    typeText(finalMessage);
+    btn.style.display="none";
+  }
+}
+</script>
+
+</body>
+</html>
